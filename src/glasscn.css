@@ -1,0 +1,220 @@
+/* Source: https://glasscn.app/r/glass-style.json and https://glasscn.app/r/theme-lagoon.json. Registry utilities converted to plain CSS selectors for Vue. */
+:root {
+  --aurora-1: oklch(0.84 0.077 200);
+  --aurora-2: oklch(0.83 0.084 238);
+  --aurora-3: oklch(0.9 0.059 166);
+  --success: oklch(0.52 0.143 150);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.8 0.16 80);
+  --warning-foreground: oklch(0.2 0.04 80);
+  --info: oklch(0.52 0.119 240);
+  --info-foreground: oklch(0.99 0 0);
+  --aurora-base: oklch(0.955 0.012 200);
+  --glass-tint: oklch(1 0 0);
+  --glass-opacity: 52%;
+  --glass-opacity-strong: 74%;
+  --glass-opacity-subtle: 28%;
+  --glass-opacity-thick: 86%;
+  --glass-blur: 28px;
+  --glass-saturate: 180%;
+  --glass-brightness: 100%;
+  --glass-sheen: 0%;
+  --glass-sheen-angle: 160deg;
+  --glass-texture: none;
+  --glass-fill-tint: oklch(0.575 0.012 286);
+  --glass-fill-opacity: 12%;
+  --glass-fill-opacity-strong: 20%;
+  --glass-thumb: oklch(1 0 0);
+  --glass-label: oklch(0 0 none);
+  --glass-clarity: 0.5;
+  --glass-label-secondary: oklch(0.37 0.012 286);
+  --glass-label-tertiary: oklch(0.52 0.01 286);
+  --glass-ink-strength: 75%;
+  --glass-label-quaternary: oklch(0.76 0.005 285);
+  --glass-separator-opacity: 12%;
+  --glass-knob: oklch(1 0 0);
+  --glass-liquid-opacity: 58%;
+  --glass-liquid-clear-opacity: 10%;
+  --glass-liquid-clear-dim: 35%;
+  --glass-liquid-blur: 18px;
+  --glass-liquid-clear-blur: 4px;
+  --glass-liquid-saturate: 160%;
+  --glass-refraction: 14px;
+  --glass-bezel: 12px;
+  --glass-depth-opacity: 12%;
+  --glass-depth-blur: 6px;
+  --glass-inactive-strength: 0.4;
+  --glass-border-color: oklch(1 0 0);
+  --glass-border-opacity: 85%;
+  --glass-border-width: 1px;
+  --glass-highlight-opacity: 92%;
+  --glass-highlight-color: oklch(1 0 0);
+  --glass-light-angle: -45deg;
+  --glass-specular: 88%;
+  --glass-edge-shade: 22%;
+  --glass-illumination: 22%;
+  --glass-shadow-color: oklch(0 0 0);
+  --glass-shadow-opacity: 12%;
+  --glass-shadow-y: 10px;
+  --glass-shadow-blur: 30px;
+  --glass-dim: 15%;
+  --glass-shadow-over-content: 1.6;
+  --glass-glow: 0%;
+  --glass-radius-surface: 1.5rem;
+  --glass-radius-control: 0.75rem;
+  --glass-radius-button: 9999px;
+  --glass-radius-badge: 9999px;
+  --glass-hit-min: 44px;
+  --glass-density: 1;
+  --glass-duration: 200ms;
+  --glass-ease: linear(0, 0.028, 0.098, 0.194, 0.302, 0.415, 0.523, 0.624, 0.713, 0.79, 0.855, 0.908, 0.949, 0.98, 1.003, 1.019, 1.029, 1.034, 1.036, 1.036, 1.034, 1.03, 1.026, 1.022, 1.018, 1.015, 1.011, 1.008, 1.006, 1.004, 1.002, 1.001, 1, 0.999, 0.999, 0.999, 0.999, 0.999, 0.999, 0.999, 1);
+  --glass-press-scale: 0.97;
+  --glass-press-stretch: 0.04;
+  --glass-press-grow: 1.04;
+  --glass-knob-lens-scale: 1.15;
+  --aurora-opacity: 100%;
+  --aurora-scale: 1;
+  --aurora-speed: 1;
+  --aurora-blur: 0px;
+  --glass-ring-width: 3px;
+  --glass-text-scale: 1;
+  --glass-type-ratio: 1.25;
+  --glass-leading: 1.6;
+  --glass-tracking: 0em;
+  --glass-body-weight: 400;
+  --glass-heading-weight: 650;
+  --glass-heading-tracking: -0.015em;
+  --glass-heading-leading: 1.15;
+  --glass-heading-case: none;
+  --glass-heading-wrap: balance;
+  --glass-hyphens: manual;
+  --glass-display-weight: 700;
+  --glass-display-tracking: -0.03em;
+  --glass-numeric: tabular-nums;
+  --glass-font-features: normal;
+  --glass-measure: 68ch;
+  --glass-underline-offset: 0.22em;
+  --primary: oklch(0.515 0.087 200);
+  --primary-foreground: oklch(0.99 0 0);
+  --ring: oklch(0.515 0.087 200);
+  --chart-1: oklch(0.515 0.087 200);
+  --chart-2: oklch(0.66 0.14 238);
+  --chart-3: oklch(0.78 0.119 166);
+  --chart-4: oklch(0.55 0.112 260);
+  --chart-5: oklch(0.85 0.084 140);
+  --chart-6: oklch(0.48 0.098 58);
+  --chart-7: oklch(0.74 0.07 286);
+  --chart-8: oklch(0.62 0.02 200);
+}
+
+.glass-card {
+  color: var(--glass-label);
+  --foreground: var(--glass-label);
+  --card-foreground: var(--glass-label);
+  --popover-foreground: var(--glass-label);
+  --muted-foreground: var(--glass-label-secondary);
+  background-color: var(--glass-bg, color-mix(in oklch, var(--glass-tinted, var(--glass-tint)) calc(var(--glass-opacity) * (0.5 + 0.5 * min(1, var(--glass-clarity) * 2)) + (100% - var(--glass-opacity)) * max(0, var(--glass-clarity) * 2 - 1)), transparent));
+  background-image: linear-gradient(var(--glass-sheen-angle), color-mix(in oklch, oklch(1 0 0) var(--glass-sheen), transparent), transparent 55%), var(--glass-texture);
+  border-width: var(--glass-border-width);
+  border-style: solid;
+  border-color: color-mix(in oklch, var(--glass-border-color) var(--glass-border-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  box-shadow: var(--glass-elevation, 0 var(--glass-shadow-y) var(--glass-shadow-blur) color-mix(in oklch, var(--glass-shadow-color) var(--glass-shadow-opacity), transparent)), inset 0 1px 0 color-mix(in oklch, var(--glass-highlight-color) var(--glass-highlight-opacity), transparent), inset 0 0 calc(var(--glass-shadow-blur) * 0.8) color-mix(in oklch, var(--primary) var(--glass-glow), transparent);
+}
+
+.glass-card[data-material="thick"] {
+  color: var(--glass-label);
+  --foreground: var(--glass-label);
+  --card-foreground: var(--glass-label);
+  --popover-foreground: var(--glass-label);
+  --muted-foreground: var(--glass-label-secondary);
+  background-color: var(--glass-bg, color-mix(in oklch, var(--glass-tinted, var(--glass-tint)) calc(var(--glass-opacity-thick) * (0.5 + 0.5 * min(1, var(--glass-clarity) * 2)) + (100% - var(--glass-opacity-thick)) * max(0, var(--glass-clarity) * 2 - 1)), transparent));
+  background-image: linear-gradient(var(--glass-sheen-angle), color-mix(in oklch, oklch(1 0 0) var(--glass-sheen), transparent), transparent 55%), var(--glass-texture);
+  border-width: var(--glass-border-width);
+  border-style: solid;
+  border-color: color-mix(in oklch, var(--glass-border-color) var(--glass-border-opacity), transparent);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.5)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.5)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  box-shadow: var(--glass-elevation, 0 var(--glass-shadow-y) var(--glass-shadow-blur) color-mix(in oklch, var(--glass-shadow-color) var(--glass-shadow-opacity), transparent)), inset 0 1px 0 color-mix(in oklch, var(--glass-highlight-color) var(--glass-highlight-opacity), transparent), inset 0 0 calc(var(--glass-shadow-blur) * 0.8) color-mix(in oklch, var(--primary) var(--glass-glow), transparent);
+}
+
+.glass-button[data-variant="prominent"] {
+  color: var(--primary-foreground);
+  --foreground: var(--primary-foreground);
+  --card-foreground: var(--glass-label);
+  --popover-foreground: var(--glass-label);
+  --muted-foreground: var(--primary-foreground);
+  background-color: color-mix(in oklch, var(--primary) 94%, transparent);
+  background-image: linear-gradient(var(--glass-sheen-angle), color-mix(in oklch, oklch(1 0 0) var(--glass-sheen), transparent), transparent 55%), var(--glass-texture);
+  border-width: var(--glass-border-width);
+  border-style: solid;
+  border-color: transparent;
+  -webkit-backdrop-filter: blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth, 0) * var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter, blur(0px));
+  backdrop-filter: blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth, 0) * var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter, blur(0px));
+  box-shadow: var(--glass-elevation, 0 calc(var(--glass-shadow-y) * (1 + var(--glass-surface-depth, 0))) calc(var(--glass-shadow-blur) * (1 + var(--glass-surface-depth, 0) * 1.5)) color-mix(in oklch, var(--glass-shadow-color) calc(var(--glass-shadow-opacity) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent)), inset 0 0 calc(var(--glass-shadow-blur) * 0.8) color-mix(in oklch, var(--primary) var(--glass-glow), transparent);
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--glass-border-width) * -1);
+    padding: max(1px, var(--glass-border-width));
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(from var(--glass-light-angle), color-mix(in oklch, var(--glass-highlight-color) calc(var(--glass-specular) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent), transparent 25%, color-mix(in oklch, oklch(0 0 0) calc(var(--glass-edge-shade) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent) 50%, transparent 75%, color-mix(in oklch, var(--glass-highlight-color) calc(var(--glass-specular) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--glass-press-x, 50%) var(--glass-press-y, 50%), color-mix(in oklch, var(--glass-highlight-color) var(--glass-illumination), transparent), transparent 60%);
+    pointer-events: none;
+    mix-blend-mode: plus-lighter;
+    opacity: 0;
+    transition: opacity calc(var(--glass-duration) * 2) ease-out;
+  }
+  &:active::after, &[data-pressed]:not([data-pressed=false])::after {
+    opacity: 1;
+    transition-duration: calc(var(--glass-duration) * 0.5);
+  }
+  --glass-specular: 45%;
+}
+
+.glass-button {
+  &:active:not(:disabled, [aria-disabled=true], [aria-haspopup]), &[data-pressed]:not([data-pressed=false]) {
+    scale: calc(var(--glass-press-scale) * (1 + var(--glass-press-stretch))) calc(var(--glass-press-scale) * (1 - var(--glass-press-stretch)));
+  }
+}
+
+.glass-liquid {
+  color: var(--glass-label);
+  --foreground: var(--glass-label);
+  --card-foreground: var(--glass-label);
+  --popover-foreground: var(--glass-label);
+  --muted-foreground: var(--glass-label-secondary);
+  background-color: var(--glass-bg, color-mix(in oklch, var(--glass-tinted, var(--glass-tint)) min(100%, calc(calc(var(--glass-liquid-opacity) * (0.5 + 0.5 * min(1, var(--glass-clarity) * 2)) + (100% - var(--glass-liquid-opacity)) * max(0, var(--glass-clarity) * 2 - 1)) + var(--glass-surface-depth, 0) * var(--glass-depth-opacity))), transparent));
+  background-image: linear-gradient(var(--glass-sheen-angle), color-mix(in oklch, oklch(1 0 0) var(--glass-sheen), transparent), transparent 55%), var(--glass-texture);
+  border-width: var(--glass-border-width);
+  border-style: solid;
+  border-color: transparent;
+  -webkit-backdrop-filter: blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth, 0) * var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter, blur(0px));
+  backdrop-filter: blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth, 0) * var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter, blur(0px));
+  box-shadow: var(--glass-elevation, 0 calc(var(--glass-shadow-y) * (1 + var(--glass-surface-depth, 0))) calc(var(--glass-shadow-blur) * (1 + var(--glass-surface-depth, 0) * 1.5)) color-mix(in oklch, var(--glass-shadow-color) calc(var(--glass-shadow-opacity) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent)), inset 0 0 calc(var(--glass-shadow-blur) * 0.8) color-mix(in oklch, var(--primary) var(--glass-glow), transparent);
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--glass-border-width) * -1);
+    padding: max(1px, var(--glass-border-width));
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(from var(--glass-light-angle), color-mix(in oklch, var(--glass-highlight-color) calc(var(--glass-specular) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent), transparent 25%, color-mix(in oklch, oklch(0 0 0) calc(var(--glass-edge-shade) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent) 50%, transparent 75%, color-mix(in oklch, var(--glass-highlight-color) calc(var(--glass-specular) * calc(var(--glass-inactive-strength) + (1 - var(--glass-inactive-strength)) * var(--glass-window-active, 1))), transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+}
