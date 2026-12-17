@@ -10,7 +10,10 @@ onMounted(() => {
   const element = host.value
   let renderer
   try {
-    renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true })
+    const canvas = document.createElement('canvas')
+    const context = canvas.getContext('webgl2', { alpha:true, antialias:true })
+    if (!context) return
+    renderer = new THREE.WebGLRenderer({ canvas, context })
   } catch {
     return
   }
@@ -117,3 +120,7 @@ onUnmounted(() => dispose?.())
 </script>
 
 <template><div ref="host" class="supplier-sculpture" aria-hidden="true"></div></template>
+
+<style scoped>
+.supplier-sculpture :deep(canvas) { display: block; }
+</style>
