@@ -91,20 +91,22 @@ onUnmounted(()=>{release();window.removeEventListener('hashchange',change);windo
 
 <template>
 <div class="layout hub" :class="{dark:state.dark,opaque:state.opaque}" :data-glass-optics="state.opaque?'off':undefined">
-  <header class="mast glass-liquid" data-liquid-surface data-glass-follow-light>
-    <div class="wrap mast-row">
-      <a href="#feed" class="word" @click.prevent="navigate('feed')">
-        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#19675f"/><path fill="#9af4ce" d="M4 24 16 8 28 24Z"/><path fill="white" d="M12 25 24 12 32 25Z"/><path stroke="#a6f1da" stroke-width="2" d="M10 28h16"/></svg>知屿
-      </a>
-      <nav>
-        <a v-for="[id,title,icon] in tabs" :key="id" :href="'#'+id" :aria-current="active===id&&!q?'page':undefined" @click.prevent="navigate(id)">
-          <UiIcon v-if="id==='stars'" name="star" class="gold"/><ColorIcon v-else :name="icon"/>{{title}}
+  <header class="nav-frame">
+    <div class="mast glass-liquid" data-liquid-surface data-glass-follow-light>
+      <div class="wrap mast-row">
+        <a href="#feed" class="word" @click.prevent="navigate('feed')">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="var(--primary)"/><path fill="#090f1d" d="M4 24 16 8 28 24Z"/><path fill="white" d="M12 25 24 12 32 25Z"/><path stroke="#090f1d" stroke-width="2" d="M10 28h16"/></svg>知屿
         </a>
-      </nav>
-      <label class="find"><UiIcon name="search"/><input type="search" placeholder="搜索知识、作者…" aria-label="搜索知识或作者" v-model="q" ref="search"><kbd v-if="!q">Ctrl K</kbd></label>
-      <GlassButton variant="prominent" class="create" @click="edit()" aria-label="新建知识"><UiIcon name="plus"/><span>新建</span></GlassButton>
-      <button class="mode" :aria-label="state.dark?'切换浅色':'切换深色'" @click="state.dark=!state.dark"><ColorIcon :name="state.dark?'sun':'moon'"/></button>
-      <a class="avatar self" href="#desk" aria-label="个人工作台">林</a>
+        <nav>
+          <a v-for="[id,title,icon] in tabs" :key="id" :href="'#'+id" :aria-current="active===id&&!q?'page':undefined" @click.prevent="navigate(id)">
+            <UiIcon v-if="id==='stars'" name="star" class="favorite-icon"/><ColorIcon v-else :name="icon"/>{{title}}
+          </a>
+        </nav>
+        <label class="find"><UiIcon name="search"/><input type="search" placeholder="搜索知识、作者…" aria-label="搜索知识或作者" v-model="q" ref="search"><kbd v-if="!q">Ctrl K</kbd></label>
+        <GlassButton variant="prominent" class="create" @click="edit()" aria-label="新建知识"><UiIcon name="plus"/><span>新建</span></GlassButton>
+        <button class="mode" :aria-label="state.dark?'切换浅色':'切换深色'" @click="state.dark=!state.dark"><ColorIcon :name="state.dark?'sun':'moon'"/></button>
+        <a class="avatar self" href="#desk" aria-label="个人工作台">林</a>
+      </div>
     </div>
   </header>
   <p v-if="warning" role="alert">无法写入本地存储，本次修改仅在当前页面有效。</p>
@@ -171,7 +173,7 @@ onUnmounted(()=>{release();window.removeEventListener('hashchange',change);windo
         <article class="panel post" v-for="n in results" :key="n.id">
           <div class="by"><span class="avatar" :class="'a'+n.author">{{authors[n.author][0]}}</span><strong>{{authors[n.author]}}</strong><small>{{n.draft?'草稿':n.date}}</small>
             <button v-if="n.author===4" @click="edit(n)">编辑</button>
-            <button v-else class="follow" @click="toggle(state.following,n.author)">{{state.following.includes(n.author)?'已关注':'＋ 关注'}}</button>
+            <button v-else class="follow" :aria-pressed="state.following.includes(n.author)" @click="toggle(state.following,n.author)">{{state.following.includes(n.author)?'已关注':'＋ 关注'}}</button>
           </div>
           <a v-if="!n.draft" :href="'#read/'+n.id" class="story"><h2>{{n.title}}</h2><p>{{n.body.split('\n')[0]}}</p><Cover v-if="n.id==='0'"/></a>
           <button v-else class="story" @click="edit(n)"><h2>{{n.title}}</h2><p>{{n.body}}</p></button>
@@ -186,7 +188,7 @@ onUnmounted(()=>{release();window.removeEventListener('hashchange',change);windo
         <a class="rank" v-for="(n,i) in [...published].sort((a,b)=>b.stars-a.stars).slice(0,5)" :key="n.id" :href="'#read/'+n.id"><b>0{{i+1}}</b>{{n.title}}</a>
       </section>
       <section class="panel"><h2>推荐作者</h2>
-        <div class="person" v-for="i in [1,3,2]" :key="i"><span class="avatar" :class="'a'+i">{{authors[i][0]}}</span><div>{{authors[i]}}<small>{{topics[[0,1,4,3][i]]}}</small></div><button @click="toggle(state.following,i)">{{state.following.includes(i)?'已关注':'＋ 关注'}}</button></div>
+        <div class="person" v-for="i in [1,3,2]" :key="i"><span class="avatar" :class="'a'+i">{{authors[i][0]}}</span><div>{{authors[i]}}<small>{{topics[[0,1,4,3][i]]}}</small></div><button :aria-pressed="state.following.includes(i)" @click="toggle(state.following,i)">{{state.following.includes(i)?'已关注':'＋ 关注'}}</button></div>
       </section>
       <small>知屿 · 本地体验版<br>发布和关注仅在本浏览器生效</small>
     </aside>
